@@ -1,0 +1,109 @@
+(defcfg
+  process-unmapped-keys yes
+  log-layer-changes no
+  danger-enable-cmd yes
+)
+
+;; Source: F13-F24.
+;; We use `fork` to distinguish between Fxx and Shift+Fxx.
+;; Source: F13-F24 + F1-F3 (for Layer Switching)
+(defsrc
+  f13  f14  f15  f16
+  f17  f18  f19  f20
+  f21  f22  f23  f24
+  f1   f2   f3
+)
+
+(defalias
+  ;; Encoder Placeholders (Must be defined first)
+  tl_rot_1 XX
+  tl_rot_2 XX
+  tr_rot_1 XX
+  tr_rot_2 XX
+  main_rot_1 XX
+  main_rot_2 XX
+  tl_click XX
+  tr_click XX
+
+  ;; Core Actions (Must be defined before usage)
+  to_1 (layer-switch base)
+  rgb_tog (cmd cmd /c "echo RGB Toggle")
+  main_click (tap-hold 200 200 @to_1 lctl)
+
+  ;; Layer Switching Triggers (Ctrl+Alt+Shift + F1/F2/F3)
+  sw_base (fork f1 (layer-switch base) (lctl lalt lsft))
+  sw_yt   (fork f2 (layer-switch youtube) (lctl lalt lsft))
+  sw_med  (fork f3 (layer-switch media) (lctl lalt lsft))
+
+  ;; Grid Rows 0-2 (Unshifted F13-F24)
+  k_nl  (fork kp/ nlck (lsft rsft))
+
+  ;; Row 0 (F13-F16)
+  r0_1 (fork nlck kp1 (lsft rsft))
+  r0_2 (fork kp/     kp2 (lsft rsft))
+  r0_3 (fork kp*     kp3 (lsft rsft))
+  r0_4 (fork kp-     ret (lsft rsft))
+
+  ;; Row 1 (F17-F20)
+  r1_1 (fork kp7     @tl_rot_1 (lsft rsft))
+  r1_2 (fork kp8     @tl_rot_2 (lsft rsft))
+  r1_3 (fork kp9     @tr_rot_1 (lsft rsft))
+  r1_4 (fork kp+     @tr_rot_2 (lsft rsft))
+
+  ;; Row 2 (F21-F24)
+  r2_1 (fork kp4     @main_rot_1 (lsft rsft))
+  r2_2 (fork kp5     @main_rot_2 (lsft rsft))
+  r2_3 (fork kp6     @tl_click   (lsft rsft))
+  r2_4 (fork bspc    @tr_click   (lsft rsft))
+
+  ;; Key Actions
+  act_f13 (fork (fork nlck @main_click (lctl rctl)) kp1 (lsft rsft))
+  act_f14 (fork kp/ kp2 (lsft rsft))
+  act_f15 (fork kp* kp3 (lsft rsft))
+  act_f16 (fork kp- ret (lsft rsft))
+  act_f17 (fork kp7 pgup (lsft rsft))
+  act_f18 (fork kp8 pgdn (lsft rsft))
+  act_f19 (fork kp9 prev (lsft rsft))
+  act_f20 (fork kp+ next (lsft rsft))
+  act_f21 (fork kp4 vold (lsft rsft))
+  act_f22 (fork kp5 volu (lsft rsft))
+  act_f23 (fork kp6 @rgb_tog (lsft rsft))
+  act_f24 (fork bspc mute (lsft rsft))
+
+  ;; Game Mode Logic
+  game_action (cmd python c:\deps\Kanata\hid_control\game_mode.py)
+  game_trigger (tap-hold 200 200 @act_f24 (layer-toggle game_mode))
+)
+
+(deflayer base
+  @act_f13 @act_f14 @act_f15 @act_f16
+  @act_f17 @act_f18 @act_f19 @act_f20
+  @act_f21 @act_f22 @act_f23 @game_trigger
+  @sw_base @sw_yt   @sw_med
+)
+
+(defalias
+  yt_f19 (fork kp9 vold (lsft rsft))
+  yt_f20 (fork kp+ volu (lsft rsft))
+)
+
+(deflayer youtube
+  @act_f13 @act_f14 @act_f15 @act_f16
+  @act_f17 @act_f18 @yt_f19 @yt_f20
+  @act_f21 @act_f22 @act_f23 @act_f24
+  @sw_base @sw_yt   @sw_med
+)
+
+(deflayer media
+  @act_f13 @act_f14 @act_f15 @act_f16
+  @act_f17 @act_f18 @yt_f19 @yt_f20
+  @act_f21 @act_f22 @act_f23 @act_f24
+  @sw_base @sw_yt   @sw_med
+)
+
+(deflayer game_mode
+  @game_action _ _ _
+  _ _ _ _
+  _ _ _ _
+  _ _ _
+)

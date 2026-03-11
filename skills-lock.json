@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "skills": {
+    "react": {
+      "source": "claude-dev-suite/claude-dev-suite",
+      "sourceType": "github",
+      "computedHash": "b21f5056e31a600e36f2c576ae48800322d9d597002a582e7f9d82f721a3085a"
+    },
+    "react-19": {
+      "source": "claude-dev-suite/claude-dev-suite",
+      "sourceType": "github",
+      "computedHash": "7f118a47f9c842afc52f88cb5a52959effe391f64bc9ab001855342369acf93d"
+    },
+    "react-api": {
+      "source": "claude-dev-suite/claude-dev-suite",
+      "sourceType": "github",
+      "computedHash": "99ec81817dec7dfb76774ccf4589629956d77953a48f8753d7cbb90c666641b0"
+    },
+    "react-concurrent": {
+      "source": "claude-dev-suite/claude-dev-suite",
+      "sourceType": "github",
+      "computedHash": "1941f0c773c1d105ffdee220d139c962e9983e97b554076b4de7536d3c626aa1"
+    },
+    "react-context": {
+      "source": "claude-dev-suite/claude-dev-suite",
+      "sourceType": "github",
+      "computedHash": "806c5adbaf978c3d2c9c323c918a422086dd1e435e7e1b8de60bb1e120de5ccd"
+    },
+    "react-patterns": {
+      "source": "claude-dev-suite/claude-dev-suite",
+      "sourceType": "github",
+      "computedHash": "791f143b4e301c66e337c78860c9d5c0cb0e2dc0a751d7273d356ce2d920111d"
+    },
+    "react-performance": {
+      "source": "claude-dev-suite/claude-dev-suite",
+      "sourceType": "github",
+      "computedHash": "df68d246e0725f1718dc5589101b824807ecdab22d8fd8d3563c4f66396315b0"
+    },
+    "rust": {
+      "source": "claude-dev-suite/claude-dev-suite",
+      "sourceType": "github",
+      "computedHash": "90c695316228b4423b65b4b76d4a5c20f95bcf2714af456da6f10aef92214164"
+    },
+    "rust-quality": {
+      "source": "claude-dev-suite/claude-dev-suite",
+      "sourceType": "github",
+      "computedHash": "e41a86397aee8d702fdf7c496c117e866fac848f4dcd7b744b68a40921008e9c"
+    },
+    "rust-security": {
+      "source": "claude-dev-suite/claude-dev-suite",
+      "sourceType": "github",
+      "computedHash": "b47e0b09436e31e2926819ad6d0dcdcb4a3ff13cfb0b6e1e71b627a865be696f"
+    },
+    "rust-testing": {
+      "source": "claude-dev-suite/claude-dev-suite",
+      "sourceType": "github",
+      "computedHash": "4ebce8359c093695f5eae0109a5b67a229a82845df46bb6e42b2230588abcdfe"
+    },
+    "typescript": {
+      "source": "claude-dev-suite/claude-dev-suite",
+      "sourceType": "github",
+      "computedHash": "caae8430d4682c3a352a21909ff016c01b20d4b1ebc6fb4dd01b56ac89f322cb"
+    },
+    "typescript-eslint": {
+      "source": "claude-dev-suite/claude-dev-suite",
+      "sourceType": "github",
+      "computedHash": "343170faaf7490cc16e466629cfcdfcae84ba3679ca2f1c99141aa632d6deee9"
+    },
+    "typescript-quality": {
+      "source": "claude-dev-suite/claude-dev-suite",
+      "sourceType": "github",
+      "computedHash": "aa977536fca9f0d429efd33db2c3a37326250d7960452ce6b155972bbb76bd3d"
+    },
+    "vite": {
+      "source": "claude-dev-suite/claude-dev-suite",
+      "sourceType": "github",
+      "computedHash": "44420a87f6d79dd210d571e250f9f363ba3a04bd6192c8e8fae653bd26a7f11d"
+    }
+  }
+}
